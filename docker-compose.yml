@@ -1,0 +1,12 @@
+# collector and brain services will be added when they are ready
+services:
+  web:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./web:/usr/share/nginx/html/web:ro
+      - ./data:/usr/share/nginx/html/data:ro
+    read_only: true
+    tmpfs:
+      - /tmp
