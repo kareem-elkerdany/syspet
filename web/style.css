@@ -23,7 +23,8 @@ main {
 
 .face {
   font-family: monospace;
-  font-size: 64px;
+  font-size: 28px;
+  line-height: 1.15;
   margin: 24px 0 8px;
   color: var(--accent);
 }

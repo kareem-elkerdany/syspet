@@ -7,15 +7,41 @@ const CONFIG = {
   refreshMs: 3000
 };
 
-// ---------- FACES (placeholders: draw OUR OWN) ----------
+// ---------- FACES (one helmet; each mood changes eyes, nose, mouth and footer) ----------
+// Puts text in the middle of a box of the given width (spaces on both sides).
+function center(text, width) {
+  const left = Math.floor((width - text.length) / 2);
+  return ' '.repeat(left) + text + ' '.repeat(width - text.length - left);
+}
+
+// Builds one face, always 9 characters wide and 7 lines tall.
+function makeFace(eyes, nose, mouth, footer) {
+  return [
+    '  .-A-.  ',
+    ' /|   |\\ ',
+    '|' + center(eyes, 7) + '|',
+    '|' + center(nose, 7) + '|',
+    '|' + center(mouth, 7) + '|',
+    ' \\_____/ ',
+    center(footer, 9)
+  ].join('\n');
+}
+
 const MOODS = {
-  happy:    { face: '(^_^)',  text: 'I feel great! Nothing is burning.' },
-  tired:    { face: '(-_-)z', text: 'The CPU is working hard. I am tired.' },
-  hungry:   { face: '(o_o)~', text: 'My disk is almost full. Feed me space!' },
-  feverish: { face: '(>_<)',  text: 'Too many zombies. I feel feverish.' },
-  scared:   { face: '(O_O)!', text: 'Something suspicious is happening!' },
-  worried:  { face: '(._.)?', text: 'I think trouble is coming soon.' },
-  sleeping: { face: '(u_u)',  text: 'Zzz... nothing is happening.' }
+  happy:    { face: makeFace('^ ^', 'U', '\\___/', ''),
+              text: 'The system is secure. The Emperor would be pleased.' },
+  tired:    { face: makeFace('-.-', 'o', '___', 'z Z'),
+              text: 'My processors are under siege. Requesting reinforcements.' },
+  hungry:   { face: makeFace('O O', '.', '\\_/', '. . .'),
+              text: 'Storage reserves are critically low. We must secure more territory.' },
+  feverish: { face: makeFace('> <', '/!\\', '~~~', '!!!'),
+              text: 'MY SYSTEMS ARE BURNING! THIS IS NOT A DRILL!' },
+  scared:   { face: makeFace('O O', 'o', '/!\\', '! ! !'),
+              text: 'HOSTILE ACTIVITY DETECTED! DEFEND THE MACHINE!' },
+  worried:  { face: makeFace('. .', '?', '/_\\', '?'),
+              text: 'I foresee a breach in our defenses. Prepare for the worst.' },
+  sleeping: { face: makeFace('-.-', '_', '___', 'z Z z'),
+              text: 'The fortress rests. Wake me when the war begins.' }
 };
 
 // ---------- READ FILES ----------
