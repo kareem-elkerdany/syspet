@@ -51,3 +51,10 @@ The Face reads this file and uses the prediction to determine whether the pet sh
 
 ### Limitations
 The prediction is based on recent historical trends. It is an estimate, not a guarantee of future system behavior.
+
+## Thresholds from Eyad's stress diary
+- CPU 70%: normal use is low, and the CPU test reached 100%.
+- Load 2.0: normal load was under 1, and the test reached 6.10. The VM has 2 cores.
+- Disk 90%: normal use was 49%, and above 90% little free space is left.
+- Memory reached 91% in the test. We show memory but have no memory mood.
+- Zombies 3: chosen without a test.
