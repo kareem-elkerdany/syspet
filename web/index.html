@@ -2,6 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysPet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mood-happy">
+  <main>
+    <h1 id="pet-name">SysPet</h1>
+
+    <pre id="face" class="face">(^_^)</pre>
+    <p id="mood-name" class="mood-name">happy</p>
+    <p id="sentence" class="sentence">Waiting for data...</p>
+
+    <section class="numbers">
+      <div class="card"><span class="label">CPU</span><span id="cpu" class="value">-</span></div>
+      <div class="card"><span class="label">MEM</span><span id="mem" class="value">-</span></div>
+      <div class="card"><span class="label">DISK</span><span id="disk" class="value">-</span></div>
+      <div class="card"><span class="label">LOAD</span><span id="load" class="value">-</span></div>
+      <div class="card"><span class="label">NET</span><span id="net" class="value">-</span></div>
+      <div class="card"><span class="label">ZOMBIES</span><span id="zombies" class="value">-</span></div>
+    </section>
+
+        <h2>Last 5 alerts</h2>
+    <ul id="alerts"><li>No alerts yet</li></ul>
+    <p><a href="report.html">Report of the last hour</a></p>
+	
+    <p id="status" class="status">Loading...</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
   <title>SysPet</title>
   <link rel="stylesheet" href="style.css">
 </head>
