@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SysPet report</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mood-happy">
+  <main>
+    <h1>Last hour</h1>
+    <p id="info">No data yet.</p>
+    <table id="table">
+      <tr><th>Metric</th><th>Min</th><th>Average</th><th>Max</th></tr>
+    </table>
+    <h2>CPU chart (0 to 100%)</h2>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polyline id="line" fill="none" stroke="#1a8f6b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <p><a href="index.html">Back to the pet</a></p>
+  </main>
+  <script src="report.js"></script>
+</body>
+</html>
