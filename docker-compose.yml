@@ -1,0 +1,47 @@
+x-app: &app
+  image: syspet
+  user: "1000:1000"
+  read_only: true
+  init: true
+
+services:
+  collector:
+    <<: *app
+    build: .
+    command: ./collector/run.sh
+    network_mode: host
+    environment:
+      PROC_DIR: /host/proc
+      DISK_PATH: /host/root
+    volumes:
+      - /proc:/host/proc:ro
+      - /:/host/root:ro
+      - ./data:/app/data
+
+  brain:
+    <<: *app
+    pull_policy: never
+    command: ./brain/run.sh
+    volumes:
+      - ./data:/app/data
+      - /etc/localtime:/etc/localtime:ro
+
+  alerts:
+    <<: *app
+    pull_policy: never
+    command: ./web/alerts.sh
+    volumes:
+      - ./data:/app/data
+      - ./web:/app/web:ro
+      - /etc/localtime:/etc/localtime:ro
+
+  web:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./web:/usr/share/nginx/html/web:ro
+      - ./data:/usr/share/nginx/html/data:ro
+    read_only: true
+    tmpfs:
+      - /tmp
